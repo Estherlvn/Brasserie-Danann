@@ -1,0 +1,1538 @@
+/* DANANN — styles communs aux deux pages.
+   Modifier d’abord les variables ci-dessous pour ajuster la charte. */
+@font-face {
+  font-family: "Averia Libre";
+  src: url("assets/fonts/averia-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Averia Libre";
+  src: url("assets/fonts/averia-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Averia Libre";
+  src: url("assets/fonts/averia-italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Qanect;
+  src: url("assets/fonts/qanect.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --cream: #fbf6f0;
+  --green: #52913c;
+  --ink: #142318;
+  --gold: #b89461;
+  --purple: #8e61a2;
+  --yellow: #fbcb31;
+  --white: #fff;
+  --container: 1000px;
+  --gutter: 28px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 28px;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Averia Libre", Georgia, serif;
+  font-size: 16px;
+  line-height: 1.35;
+  background: var(--white);
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+button {
+  font: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 6px;
+}
+
+.button_secondary{
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 215px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 11px 26px;
+  color: var(--white);
+  border: 1px solid var(--cream);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.3;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+p + p {
+  margin-top: 16px;
+}
+h1,
+h2 {
+  font-family: Qanect, Georgia, serif;
+  font-weight: 400;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 34px;
+}
+h3 {
+  font-weight: 400;
+}
+strong {
+  color: var(--green);
+  font-weight: 700;
+}
+.container {
+  width: min(var(--container), calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+}
+.section-cream {
+  background: var(--cream);
+}
+.center {
+  text-align: center;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px;
+  background: var(--white);
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+/* En-tête : navigation répartie de part et d’autre du mot-symbole. */
+.site-header {
+  height: 108px;
+  padding: 20px 4%;
+  position: relative;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  z-index: 5;
+}
+.brand-symbol {
+  flex: 0 0 64px;
+}
+.brand-symbol img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+.brand-wordmark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-decoration: none;
+  line-height: 1;
+}
+.brand-wordmark span {
+  font-family: Qanect, Georgia, serif;
+  font-size: 43px;
+}
+.brand-wordmark small {
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  margin-top: 3px;
+}
+@media (min-width: 901px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .brand-symbol,
+  .main-nav {
+    grid-area: 1 / 1;
+  }
+  .brand-symbol {
+    justify-self: start;
+    z-index: 1;
+  }
+  .brand-wordmark {
+    z-index: 1;
+  }
+  .main-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(240px, 24vw, 320px);
+    font-size: clamp(15px, 1.57vw, 19px);
+    white-space: nowrap;
+  }
+  .nav-left {
+    justify-content: flex-end;
+  }
+}
+.main-nav a {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.main-nav a[href="nos-bieres.html#top"],
+.main-nav a[href]:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--green);
+}
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+.menu-toggle {
+  display: none;
+}
+/* Boutons et filets décoratifs. */
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 215px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 11px 26px;
+  background: var(--green);
+  color: var(--white);
+  border: 1px solid var(--green);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.3;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.button[href]:hover {
+  background: #3f722e;
+  transform: translateY(-2px);
+}
+.button-light {
+  background: var(--white);
+  color: var(--green);
+  border-color: var(--white);
+}
+.button-light[href]:hover {
+  background: var(--cream);
+}
+.button-outline {
+  background: transparent;
+  color: var(--green);
+  border-color: #8eae7f;
+  min-width: 175px;
+}
+.button-outline[href]:hover {
+  background: #edf3e9;
+}
+.ruled-title {
+  position: relative;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  font-size: 34px;
+}
+.ruled-title::after {
+  content: "";
+  position: absolute;
+  left: 50px;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--green);
+}
+.ruled-title::before {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 40px;
+  width: 18px;
+  height: 18px;
+  transform: rotate(45deg);
+  background: var(--green);
+}
+.small-heading {
+  font-size: 28px;
+  margin-bottom: 28px;
+}
+/* Accueil */
+.page-accueil {
+  --hero-accent: #a4e86b;
+}
+.home-hero {
+  height: 555px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--white);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 0 86px;
+}
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(#0008, #0008),
+    url("assets/images/hero-accueil.png") center/cover no-repeat;
+  background-position: var(--hero-position, center);
+}
+@keyframes hero-parallax {
+  from { transform: translateY(0); }
+  to { transform: translateY(24%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+    .home-hero {
+      view-timeline-name: --home-hero;
+    }
+    .home-hero::before {
+      animation: hero-parallax linear both;
+      animation-timeline: --home-hero;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+.hero-content {
+  width: min(84vw, 1050px);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin-left: 100px;
+}
+.home-hero .hero-actions .button:first-child,
+.home-hero h1 {
+  color: var(--cream);
+}
+.home-hero h1 {
+  font-family: Qanect, Georgia, serif;
+  font-size: clamp(42px, 4.7vw, 63px);
+  line-height: 1.12;
+  margin-block: auto;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px #0008;
+  font-weight: 400;
+}
+.home-hero h1 em {
+  color: var(--gold);
+  display: block;
+  font-style: normal;
+}
+@media (min-width: 901px) {
+  .home-hero h1 em { font-size: 0.82em; margin-top: 8px; }
+}
+.home-hero h1 span {
+  font-family: "Averia Libre", Georgia, serif;
+  display: block;
+  text-transform: none;
+  font-weight: 400;
+  font-size: 32px;
+}
+.home-hero .hero-actions .button:first-child,
+.home-beers .button {
+  background: #1b5537;
+  border-color: transparent;
+}
+.concept .button,
+.beer-card .button[href] {
+  box-shadow: inset 0 0 0 0.6px currentColor;
+}
+.concept .button {
+  background: transparent;
+  color: #1b5537;
+  border-color: currentColor;
+}
+.home-hero .button-light,
+.home-hero .button-light[href]:hover {
+  background: var(--cream);
+  color: #1b5537;
+  border-color: transparent;
+  font-weight: 700;
+}
+.home-beers .button[href]:hover {
+  background: #286442;
+}
+.hero-actions {
+  display: flex;
+  gap: 32px;
+  margin-top: 0;
+}
+.legend {
+  padding: 170px 0 150px;
+}
+.legend-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 45px;
+  padding-inline: 25px 65px;
+}
+.legend-grid > div:first-child {
+  padding-top: 10px;
+}
+.video-frame {
+  width: 340px;
+  max-width: 100%;
+  aspect-ratio: 9/16;
+  background: #21190e;
+  position: relative;
+}
+.video-poster {
+  display: block;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.video-poster > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-caption {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-weight: 700;
+  font-size: 15px;
+  color: white;
+  text-shadow: 0 1px 5px #000;
+}
+.play-button {
+  position: absolute;
+  inset: calc(50% - 27px) auto auto calc(50% - 24px);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: #ff003b;
+  color: white;
+  font-size: 28px;
+  transform: rotate(-12deg);
+}
+.video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.section-copy .button {
+  margin-top: 65px;
+}
+.concept, .home-beers {
+  padding-block: 70px;
+}
+.producers { padding-block: 100px; }
+.concept, .home-beers {
+  display: grid;
+  align-items: center;
+}
+.concept-image {
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+.range-image {
+  width: 440px;
+  max-height: 560px;
+  object-fit: contain;
+  margin-inline: auto;
+}
+.producers {
+  background: #191b1d;
+  color: var(--cream);
+}
+.producers h2,
+.producers h3 {
+  color: var(--gold);
+}
+.producers .ruled-title::before,
+.producers .ruled-title::after {
+  background: var(--gold);
+}
+.producers strong,
+.producers .button-outline {
+  color: var(--cream);
+}
+.producers .button-outline {
+  border-color: currentColor;
+}
+.producers-inner {
+  max-width: 900px;
+}
+@media (min-width: 901px) {
+  .producers-inner > p {
+    max-width: 640px;
+    text-wrap: pretty;
+  }
+}
+.producer-list {
+  margin: 75px auto 42px;
+  max-width: 800px;
+  display: grid;
+  /* gap: 28px; */
+}
+.producer {
+  display: grid;
+  grid-template-columns: 195px 1fr;
+  gap: 52px;
+  align-items: center;
+}
+.producer > img {
+  width: 195px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.producer h3 {
+  font-size: 27px;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.producer h3 span {
+  color: var(--gold);
+}
+.producer-reverse {
+  grid-template-columns: 1fr 195px;
+  text-align: right;
+}
+.producer-reverse > img {
+  grid-column: 2;
+  grid-row: 1;
+}
+.producer-reverse > div {
+  grid-column: 1;
+  grid-row: 1;
+}
+.journal {
+  padding: 110px 0 100px;
+}
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
+  margin: 48px 0 40px;
+}
+.journal-card {
+  background: #f6f6f6;
+}
+.journal-card img {
+  width: 100%;
+  aspect-ratio: 1.83;
+  object-fit: cover;
+}
+.journal-card-body {
+  padding: 20px 20px 23px;
+}
+.journal-card h3 {
+  font-size: 19px;
+  color: var(--green);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.journal-card h3 a {
+  text-decoration: none;
+}
+.journal-card h3 a:hover {
+  text-decoration: underline;
+}
+.article-meta {
+  font-size: 11px;
+  color: #686e62;
+}
+.journal-card-body > p:not(.article-meta) {
+  font-size: 15px;
+  margin-top: 12px;
+}
+.read-more {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--gold);
+  text-decoration: none;
+  margin-top: 14px;
+}
+.contact {
+  --green: #1b5537;
+  background: var(--white);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+}
+.contact-grid {
+  display: grid;
+  gap: 28px;
+  width: min(720px, 84%);
+  padding-block: 65px;
+}
+.contact-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 47% 52%;
+  contain: size;
+}
+.contact h2 {
+  font-size: clamp(30px, 2.8vw, 36px);
+  color: var(--green);
+  font-family: "Averia Libre", Georgia, serif;
+}
+.contact-welcome {
+  font-size: clamp(20px, 2vw, 24px);
+  text-align: right;
+  color: var(--green);
+  padding-top: 15px;
+}
+.map-wrapper {
+  position: relative;
+  background: #e2ebe0;
+  min-height: 290px;
+}
+.map-wrapper iframe {
+  display: block;
+  width: 100%;
+  height: 290px;
+  border: 1px solid #9db19a;
+}
+.map-link {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: white;
+  padding: 8px 12px;
+  color: var(--green);
+  font-size: 13px;
+  box-shadow: 0 2px 6px #0002;
+}
+/* Nos bières */
+.beers-hero {
+  padding-block: 36px;
+  min-height: 380px;
+  color: white;
+  display: flex;
+  align-items: center;
+  background: #000 url("assets/images/hero-bieres.png") center/cover no-repeat;
+}
+.beers-hero-copy {
+  width: 610px;
+  max-width: 65%;
+}
+.beers-hero .ruled-title::before,
+.beers-hero .ruled-title::after {
+  background: var(--gold);
+}
+.beers-hero .ruled-title {
+  color: var(--gold);
+  max-width: 610px;
+  margin-bottom: 24px;
+}
+.beers-hero p strong {
+  color: var(--gold);
+  text-shadow: 0 1px 3px #000;
+}
+.beers-hero p {
+  font-size: 20px;
+  line-height: 1.5;
+}
+.range {
+  padding: 110px 0 145px;
+  text-align: center;
+}
+.range h2 {
+  font-size: 38px;
+}
+.range-intro {
+  margin: 28px auto 0;
+  max-width: 720px;
+  color: #141a16;
+  font-size: clamp(16px, 1.32vw, 17px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.range-intro p:first-child {
+  color: #1b5537;
+  font-weight: 700;
+  font-size: 1.15em;
+  line-height: 1.3;
+}
+.range-intro p:last-child {
+  color: #1b5537;
+  font-style: italic;
+}
+@media (max-width: 600px) {
+  .range-intro {
+    text-align: left;
+    text-wrap: pretty;
+  }
+}
+.beer-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 90px;
+  margin-top: 75px;
+}
+.beer-card-image {
+  display: block;
+  max-width: 306px;
+  margin: 0 auto -30px;
+}
+.beer-card-image img {
+  width: 100%;
+  height: 414px;
+  object-fit: contain;
+  transition: transform 0.3s;
+}
+.beer-card-image[href]:hover img {
+  transform: translateY(-8px);
+}
+.beer-card h3 {
+  font-family: Qanect, Georgia, serif;
+  font-size: 35px;
+  margin-bottom: 4px;
+}
+.beer-card p {
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+.beer-card .button[href] {
+  background: transparent;
+  color: #1b5537;
+  border-color: currentColor;
+  font-size: 17px;
+  font-weight: 700;
+  min-height: 48px;
+  gap: 14px;
+}
+.beer-card .button[href]::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.beer-card .button[href]:hover,
+.beer-card .button[href]:focus-visible {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.beer-card .button[href]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.beer-detail {
+  --beer-color: var(--green);
+  scroll-margin-top: -28px;
+  background: white;
+  padding: 72px 0;
+}
+.beer-detail.morrigan .deity {
+  color: var(--beer-color);
+  font-weight: 700;
+}
+.beer-detail.morrigan .beer-specs h3 {
+  color: var(--beer-color);
+}
+.beer-detail.morrigan {
+  --beer-color: var(--purple);
+}
+.beer-detail.brigid {
+  --beer-color: var(--yellow);
+  background: #191b1d;
+  color: var(--cream);
+}
+.beer-detail.brigid .beer-profile {
+  filter: url(#brigid-labels);
+}
+.beer-detail.brigid h2,
+.beer-detail.brigid h3 {
+  color: var(--gold);
+}
+.detail-container {
+  max-width: 1060px;
+}
+.deity {
+  display: flex;
+  align-items: center;
+  gap: 65px;
+  font-size: 23px;
+  text-align: center;
+  color: var(--beer-color);
+}
+.deity::before,
+.deity::after {
+  content: "";
+  height: 2px;
+  background: var(--gold);
+  flex: 1;
+}
+.deity > span {
+  min-width: 250px;
+}
+.beer-main {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 80px;
+  align-items: start;
+  width: 88%;
+  margin: 48px auto 52px;
+}
+.beer-description h2 {
+  font-size: 37px;
+}
+.beer-subtitle {
+  font-size: 27px;
+  color: var(--beer-color);
+  margin: 10px 0 0;
+  line-height: 1.25;
+}
+.beer-description > p:not(.beer-subtitle):not(.moderation) {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.beer-description > p + p {
+  margin-top: 12px;
+}
+.beer-description > .beer-subtitle + p {
+  margin-top: 20px;
+}
+.beer-profile {
+  width: 100%;
+  margin-top: 26px;
+}
+.moderation {
+  font-size: 10px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+.beer-bottle {
+  align-self: center;
+  width: 330px;
+  max-height: 560px;
+  object-fit: contain;
+  justify-self: center;
+}
+.beer-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  border-top: 1px solid #b8946166;
+  padding-top: 32px;
+  line-height: 1.5;
+  width: 90%;
+  margin: auto;
+  text-align: center;
+  font-size: 15px;
+  align-items: start;
+}
+.beer-specs h3 {
+  font-size: 20px;
+  color: var(--green);
+  font-weight: 400;
+  margin-bottom: 14px;
+  line-height: 1.25;
+}
+.beer-specs p + p {
+  margin-top: 8px;
+}
+.spec-table {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+}
+.spec-table > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.spec-table dt {
+  flex: 1;
+}
+.spec-table dd {
+  margin: 0;
+}
+.professionals {
+  padding: 95px 0 100px;
+  color: white;
+  background:
+    linear-gradient(110deg, #0009, #0006),
+    url("assets/images/professionnels.png") center/cover no-repeat;
+}
+.professionals h2 {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+.professionals h2 span,
+.professionals strong {
+  color: var(--gold);
+  text-shadow: 0 1px 3px #000;
+}
+.professionals .button {
+  background: transparent;
+  border-color: var(--white);
+  margin-top: 50px;
+}
+.professionals p {
+  font-size: 16px;
+}
+/* Pied de page commun */
+.site-footer {
+  background: var(--cream);
+  padding: 84px 0 34px;
+  border-top: 1px solid #b8946155;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.95fr .8fr max-content;
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+@media (min-width: 1001px) {
+  .footer-info { padding-left: clamp(48px, 5.5vw, 76px); }
+  .footer-nav { padding-top: 46px; }
+}
+.footer-brand { text-align: center; }
+.footer-brand > a { display: inline-block; max-width: 100%; }
+.footer-logo { width: 155px; max-width: 100%; }
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.social-icons span {
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: var(--cream);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.site-footer h2 {
+  font-size: 22px;
+  color: #355f29;
+  margin-bottom: 20px;
+}
+.footer-info { font-size: 16px; line-height: 1.4; }
+.footer-info address { font-style: normal; }
+.footer-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 14px;
+}
+.footer-line svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  stroke: #427231;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.footer-line strong { font-size: 18px; color: #1b5537; }
+.footer-line span { font-size: 15px; overflow-wrap: anywhere; }
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.footer-nav a { text-decoration: none; }
+.footer-nav a + a { margin-top: 13px; }
+.footer-nav a[href] { font-weight: 700; color: #355f29; }
+.footer-nav a[href]:hover { text-decoration: underline; }
+.copyright {
+  width: min(var(--container), 90%);
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #b8946170;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.copyright span { color: #84602e; }
+@media (max-width: 1000px) {
+  .footer-grid {
+    max-width: 640px;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 36px 68px;
+  }
+  .footer-brand { align-self: center; }
+  .footer-grid::after {
+    content: "";
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 1px;
+    background: #b8946155;
+  }
+}
+@media (max-width: 600px) {
+  .site-footer { padding: 54px 0 28px; }
+  .footer-grid { grid-template-columns: 1fr max-content; gap: 26px 16px; }
+  .footer-brand, .footer-info { grid-column: 1/-1; }
+  .footer-grid::after { grid-row: 3; }
+  .footer-logo { width: 125px; }
+  .social-icons { margin-top: 10px; }
+  .footer-info {
+    justify-self: stretch;
+    text-align: left;
+    margin-block: 20px 36px;
+  }
+  .site-footer h2 { margin-bottom: 14px; }
+  .footer-brand { margin-bottom: 16px; }
+  .footer-nav { font-size: 14px; }
+  .copyright { margin-top: 26px; font-size: 12px; }
+}
+/* Tablettes */
+@media (min-width: 1450px) {
+  :root {
+    --container: 1100px;
+  }
+  .home-hero {
+    height: 600px;
+  }
+
+  .beers-hero {
+    min-height: 410px;
+  }
+}
+@media (max-width: 1100px) {
+  .nav-left,
+  .nav-right {
+    gap: 20px;
+  }
+  .brand-wordmark span {
+    font-size: 37px;
+  }
+  .legend {
+    padding-block: 120px;
+  }
+  .legend-grid {
+    padding-inline: 0;
+    gap: 40px;
+  }
+  .video-frame {
+    width: 300px;
+  }
+  .concept, .home-beers {
+    padding-block: 55px;
+  }
+  .producers { padding-block: 80px; }
+  .producer {
+    gap: 35px;
+  }
+  .journal-grid {
+    gap: 25px;
+  }
+
+  .beer-card-grid {
+    gap: 45px;
+  }
+  .beer-card p {
+    font-size: 22px;
+  }
+  .beer-main {
+    width: 90%;
+    gap: 45px;
+  }
+  .beer-specs {
+    width: 95%;
+    gap: 40px;
+  }
+  .beers-hero-copy {
+    max-width: 65%;
+  }
+  .deity {
+    gap: 35px;
+  }
+  .hero-content {
+    margin-left: 80px;
+  }
+  .hero-actions {
+    gap: 25px;
+  }
+
+}
+/* Mobile : menu repliable et sections empilées. */
+@media (max-width: 900px) {
+  :root {
+    --gutter: 24px;
+  }
+  body {
+    font-size: 16px;
+  }
+  .site-header {
+    height: 92px;
+    padding: 16px 24px;
+    justify-content: space-between;
+  }
+  .brand-symbol {
+    flex-basis: 54px;
+  }
+  .brand-symbol img {
+    width: 54px;
+    height: 54px;
+  }
+  .brand-wordmark span {
+    font-size: 33px;
+  }
+  .brand-wordmark small {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .menu-toggle {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 13px;
+    padding: 12px 0 12px 10px;
+  }
+  .menu-bars,
+  .menu-bars::before,
+  .menu-bars::after {
+    display: block;
+    width: 19px;
+    height: 2px;
+    background: currentColor;
+    position: relative;
+  }
+  .menu-bars::before,
+  .menu-bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+  .menu-bars::before {
+    top: -6px;
+  }
+  .menu-bars::after {
+    top: 6px;
+  }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    padding: 20px 24px 28px;
+    border-top: 1px solid #14231812;
+    box-shadow: 0 12px 20px #0001;
+    font-size: 17px;
+  }
+  .main-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .nav-left,
+  .nav-right {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: none;
+    gap: 18px;
+    padding: 0;
+    margin: 0;
+  }
+  .main-nav a {
+    padding: 6px 0;
+  }
+  .home-hero {
+    height: 500px;
+    padding: 0 var(--gutter) 32px;
+    align-items: center;
+    justify-content: flex-start;
+    --hero-position: 55% center;
+  }
+  .hero-content {
+    margin: 0;
+    width: 100%;
+    max-width: 760px;
+    text-shadow: 0 2px 8px #0008;
+  }
+  .home-hero h1 {
+    font-size: clamp(34px, 10.5vw, 62px);
+    max-width: 760px;
+  }
+  .home-hero h1 span {
+    font-size: min(28px, calc(6.38vw - 3.08px));
+    margin-top: 8px;
+  }
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 0;
+    text-shadow: none;
+  }
+  .button,
+  .button_secondary {
+    width: min(100%, 760px);
+    min-width: 0;
+    min-height: 46px;
+    padding-inline: 14px;
+  }
+  .hero-actions > a {
+    flex: 0 0 100%;
+  }
+  .legend {
+    padding: 80px 0;
+  }
+  .legend-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .legend-grid > div:first-child {
+    padding: 0;
+  }
+  .video-frame {
+    width: 280px;
+    margin: auto;
+  }
+  .small-heading {
+    font-size: 27px;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+  .ruled-title {
+    font-size: 30px;
+  }
+  .section-copy .button {
+    margin-top: 32px;
+  }
+  .concept-image {
+    width: 100%;
+    max-width: 390px;
+  }
+  .concept, .home-beers {
+    padding-block: 40px;
+  }
+  .producers { padding-block: 60px; }
+  .range-image {
+    width: 300px;
+    max-height: 400px;
+  }
+  .home-beers .range-image {
+    grid-row: 2;
+  }
+
+  .producer-list {
+    margin: 45px 0 35px;
+    gap: 44px;
+  }
+  .producer,
+  .producer-reverse {
+    grid-template-columns: 100px 1fr;
+    gap: 20px;
+    text-align: left;
+  }
+  .producer > img {
+    width: 100px;
+  }
+  .producer-reverse > img {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .producer-reverse > div {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .producer h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .producer p {
+    font-size: 14px;
+  }
+  .journal {
+    padding: 75px 0;
+  }
+  .journal-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-block: 35px;
+  }
+  .journal-card {
+    max-width: 480px;
+    margin: auto;
+    width: 100%;
+  }
+  .journal-card h3 {
+    font-size: 22px;
+  }
+  .journal-card-body {
+    padding: 24px;
+  }
+  .journal-card-body > p:not(.article-meta) {
+    font-size: 16px;
+  }
+  .contact-grid {
+    padding-block: 44px;
+    width: calc(100% - 2 * var(--gutter));
+  }
+  @media (max-width: 760px) {
+    .contact { grid-template-columns: 100%; }
+    .contact-photo { height: min(95vw, 510px); }
+  }
+  .map-wrapper { min-height: 0; }
+  .map-wrapper iframe {
+    height: 280px;
+  }
+  .beers-hero {
+    min-height: 380px;
+    background-position: 65% center;
+    position: relative;
+  }
+  .beers-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #0009;
+  }
+  .beers-hero .container {
+    position: relative;
+  }
+  .beers-hero-copy {
+    width: 100%;
+    max-width: 85%;
+  }
+  .beers-hero p {
+    font-size: 18px;
+  }
+  @media (max-width: 600px) {
+    .beers-hero-copy { max-width: 100%; }
+  }
+  .range {
+    padding: 75px 0;
+  }
+  .range h2 {
+    text-align: left;
+    font-size: 32px;
+  }
+  .range-intro {
+    margin-top: 25px;
+  }
+  .beer-card-grid {
+    grid-template-columns: 1fr;
+    gap: 65px;
+    margin-top: 45px;
+  }
+  .beer-card-image {
+    max-width: 276px;
+    margin-bottom: -27px;
+  }
+  .beer-card-image img {
+    height: 372px;
+  }
+  .beer-card h3 {
+    font-size: 33px;
+    margin-bottom: 4px;
+  }
+  .beer-card p {
+    font-size: 23px;
+    margin-bottom: 14px;
+  }
+  .beer-detail {
+    padding: 48px 0;
+  }
+  .deity {
+    gap: 15px;
+    font-size: 17px;
+  }
+  .deity > span {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .deity::before,
+  .deity::after {
+    min-width: 20px;
+  }
+  .beer-main {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    width: 100%;
+    margin: 32px auto;
+  }
+  .beer-description h2 {
+    font-size: 35px;
+  }
+  .beer-subtitle {
+    font-size: 25px;
+
+  }
+  .beer-profile {
+    max-width: 460px;
+  }
+  .beer-bottle {
+    width: 260px;
+    max-height: 435px;
+  }
+  .beer-specs {
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 26px;
+    text-align: left;
+  }
+  .beer-specs h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+  }
+  .spec-table {
+    max-width: 380px;
+    text-align: left;
+    font-size: 16px;
+  }
+
+  .professionals {
+    padding: 75px 0;
+    background-position: 60% center;
+  }
+  .professionals h2 {
+    font-size: 32px;
+  }
+  .professionals .button {
+    margin-top: 30px;
+  }
+
+}
+@media (max-width: 370px) {
+  :root {
+    --gutter: 18px;
+  }
+  .site-header {
+    padding-inline: 18px;
+  }
+  .brand-wordmark span {
+    font-size: 28px;
+  }
+  .brand-wordmark small {
+    font-size: 6px;
+  }
+  .menu-toggle {
+    font-size: 0;
+  }
+  .producer,
+  .producer-reverse {
+    grid-template-columns: 1fr;
+  }
+  .producer > img {
+    width: 140px;
+    margin: auto;
+  }
+  .producer-reverse > div,
+  .producer-reverse > img {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .producer {
+    text-align: center;
+  }
+
+
+  .deity {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+a:not([href]),
+button:disabled,
+iframe[inert] {
+  pointer-events: none;
+  cursor: default;
+}
+
+@media (max-width: 380px) {
+  .menu-toggle {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Danann, brasserie artisanale celte à Fougères. Découvrez notre univers et nos bières inspirées des légendes celtiques."
+    />
+    <title>Accueil — Brasserie Danann</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/averia-regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <meta name="format-detection" content="telephone=no, email=no, address=no" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="page-accueil">
+    <a class="skip-link">Aller au contenu</a>
+    <header class="site-header">
+      <a class="brand-symbol" href="index.html" aria-label="Danann — accueil"
+        ><img src="assets/images/logo.png" alt="" decoding="async"
+      /></a>
+      <a
+        class="brand-wordmark"
+        href="index.html"
+        aria-label="Danann, brasserie artisanale"
+        ><span>DANANN</span><small>BRASSERIE ARTISANALE</small></a
+      >
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navigation"
+      >
+        <span class="menu-bars" aria-hidden="true"></span>Menu
+      </button>
+      <nav class="main-nav" id="navigation" aria-label="Navigation principale">
+        <div class="nav-left">
+          <a>La Brasserie</a
+          ><a href="nos-bieres.html#top">Nos bières</a
+          >
+        </div>
+        <div class="nav-right">
+          <a
+            >Évènements</a
+          ><a>Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="contenu">
+      <!-- ACCUEIL : les blocs suivent l’ordre de la maquette. -->
+      <section class="home-hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <h1 id="hero-title">
+            L'esprit celte,<em>le goût du partage.</em>
+          </h1>
+          <div class="hero-actions">
+            <a class="button_secondary">Visiter la Brasserie</a
+            ><a class="button button-light" href="nos-bieres.html"
+              >Découvrir nos bières</a
+            >
+          </div>
+        </div>
+      </section>
+      <section
+        class="concept section-cream"
+        id="concept"
+        aria-labelledby="concept-title"
+      >
+        <div class="container split">
+          <div class="section-copy">
+            <h2 id="concept-title" class="ruled-title">NOTRE CONCEPT</h2>
+            <p>
+              Danann est née de l’envie de créer un lieu vivant autour de la
+              bière artisanale. Ici, tout est <strong>brassé sur place</strong>,
+              dans un esprit familial et authentique. Plus qu’une
+              brasserie, notre établissement est un
+              <strong>lieu de rencontre inclusif</strong> où se mêlent
+              savoir-faire, partage et convivialité.
+            </p>
+            <a
+              class="button"
+              >Voir nos évènements</a
+            >
+          </div>
+          <img
+            src="assets/images/concept.png"
+            alt="Deux scènes conviviales : des amis attablés et des musiciens à la brasserie"
+            class="concept-image"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </section>
+      <section class="home-beers" aria-labelledby="home-beers-title">
+        <div class="container split">
+          <img
+            src="assets/images/gamme.png"
+            alt="Les trois bières Danann : Brigid, Morrigan et Lugh"
+            class="range-image"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="section-copy">
+            <h2 id="home-beers-title" class="ruled-title">NOS BIÈRES</h2>
+            <p>
+              Chaque bière Danann affirme un caractère et un univers inspirés
+              des légendes celtiques. Brassées sur place à
+              <strong>Fougères</strong>, nos recettes valorisent des
+              <strong>ingrédients bio</strong> issus de
+              <strong>cultures locales</strong> pour composer une gamme
+              artisanale <strong>authentique</strong>, locale et pleine de
+              personnalité.
+            </p>
+            <a class="button" href="nos-bieres.html">Découvrir notre gamme</a>
+          </div>
+        </div>
+      </section>
+      <section
+        class="producers section-cream"
+        id="producteurs"
+        aria-labelledby="producers-title"
+      >
+        <div class="container producers-inner">
+          <h2 id="producers-title" class="ruled-title">NOS AMIS PRODUCTEURS</h2>
+          <p>
+            Chez Danann, chaque bière raconte aussi l’histoire d’un territoire
+            et de celles et ceux qui le cultivent. Nous privilégions des
+            ingrédients issus de <strong>producteurs locaux</strong>, choisis
+            pour leur <strong>savoir-faire</strong>, la
+            <strong>qualité de leurs produits</strong> et leur
+            <strong>attachement à la Bretagne.</strong>
+          </p>
+          <div class="producer-list">
+            <article class="producer">
+              <img
+                src="assets/images/apiculteur.png"
+                alt="Jérôme récolte son miel dans le bocage breton"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3>Apiculteur – <span>La Bazouge-du-Désert</span></h3>
+                <p>
+                  <strong>Jérôme</strong> prend soin de ses abeilles au cœur du
+                  bocage breton.<br /><strong
+                    >Son miel de fleurs sauvages</strong
+                  >, délicat et parfumé, apporte à notre bière blonde une
+                  douceur naturelle et une belle rondeur.
+                </p>
+              </div>
+            </article>
+            <article class="producer producer-reverse">
+              <img
+                src="assets/images/productrice.png"
+                alt="Morgane dans son champ de sarrasin à Pont-Péan"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3>Productrice – <span>Pont-Péan</span></h3>
+                <p>
+                  <strong>Morgane cultive le sarrasin noir</strong> en
+                  agriculture raisonnée sur ses terres. Riche et torréfié, il
+                  donne à notre stout des notes de cacao et de café, pour une
+                  bière profonde et réconfortante.
+                </p>
+              </div>
+            </article>
+            <article class="producer">
+              <img
+                src="assets/images/cueilleur.png"
+                alt="Cédric récolte de jeunes pousses de pin dans la forêt"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3>Cueilleur – <span>Massif de Paimpont</span></h3>
+                <p>
+                  <strong>Cédric</strong> parcourt les forêts du Massif de
+                  Paimpont pour récolter
+                  <strong>les jeunes pousses de pin</strong>. Leurs arômes
+                  résineux et vivifiants apportent à notre IPA fraîcheur,
+                  intensité et une touche résolument bretonne.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="center">
+            <a
+              class="button button-outline"
+              >En savoir plus</a
+            >
+          </div>
+        </div>
+      </section>
+      <section
+        class="contact section-cream"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="container contact-grid">
+          <div>
+            <h2 id="contact-title" class="small-heading">
+              Venez nous rencontrer à la brasserie
+            </h2>
+            <p><strong>Place du Marchix, 35300 Fougères</strong></p>
+            <p>
+              Nous sommes ouverts du mardi au samedi, de 9h00 à 19h00.<br />Et
+              joignables par téléphone au :
+              <a>02 66 XX XX XX</a>
+            </p>
+            <p>
+              Rendez-vous également sur notre
+              <a>page contact</a>.
+            </p>
+            <p class="contact-welcome"><i>Hâte de vous recevoir !</i></p>
+          </div>
+          <div class="map-wrapper">
+            <iframe inert tabindex="-1"
+              src="https://maps.google.com/maps?q=Place%20du%20Marchix%2C%20Foug%C3%A8res&amp;t=m&amp;z=17&amp;output=embed&amp;iwloc=near"
+              title="Carte : Place du Marchix, Fougères"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe
+            ><a
+              class="map-link"
+              >Ouvrir l’itinéraire ↗</a
+            >
+          </div>
+        </div>
+        <img class="contact-photo" src="assets/images/Mockup-verre_Danann.png"
+          alt="Une main tient un verre de bière Danann devant une porte verte" loading="lazy" decoding="async" />
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="index.html#top" aria-label="Danann — accueil"
+            ><img
+              src="assets/images/enseigne.png"
+              alt="Danann, brasserie artisanale"
+              class="footer-logo"
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <div class="social-icons">
+          <span>
+            <svg role="img" aria-label="Facebook" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 23V13.5h3.3l.5-3.8H14V7.3c0-1.1.3-1.9 1.9-1.9H18V2a25 25 0 0 0-3.1-.2C11.6 1.8 9.5 3.8 9.5 7v2.7H6v3.8h3.5V23Z"/>
+            </svg>
+          </span>
+          <span>
+            <svg role="img" aria-label="X" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" d="M2 2h6.3l5.1 7.1L19.6 2H22l-7.5 8.6L22.6 22h-6.3l-5.6-7.8L3.9 22H1.5l8.1-9.3ZM5.3 3.7l11.9 16.6h2.1L7.4 3.7Z"/>
+            </svg>
+          </span>
+          <span>
+            <svg role="img" aria-label="YouTube" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" d="M12 4c-2.6 0-7.2.1-8.6.6C1.4 5.2 1 7.4 1 12s.4 6.8 2.4 7.4C4.8 19.9 9.4 20 12 20s7.2-.1 8.6-.6c2-.6 2.4-2.8 2.4-7.4s-.4-6.8-2.4-7.4C19.2 4.1 14.6 4 12 4ZM10 8.4v7.2l6.2-3.6Z"/>
+            </svg>
+          </span>
+          <span>
+            <svg role="img" aria-label="Instagram" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/>
+              <circle cx="12" cy="12" r="4.6"/>
+              <circle cx="17.8" cy="6.3" r="1.3" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+        </div>
+        </div>
+        <section class="footer-info" aria-label="Informations pratiques">
+          <h2>La brasserie</h2>
+          <div class="footer-line">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+            <p>Du mardi au samedi<br><strong>9h00 – 19h00</strong></p>
+          </div>
+          <address>
+            <div class="footer-line">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+              <p>Place du Marchix<br>35300 Fougères</p>
+            </div>
+            <div class="footer-line">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-3 1C10 20 4 14 3 6Q2 3 4 3Z"/></svg>
+              <strong>02 66 XX XX XX</strong>
+            </div>
+            <div class="footer-line">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+              <span>contact@brasserie-danann.bzh</span>
+            </div>
+          </address>
+        </section>
+        <nav class="footer-nav" aria-label="Pages du site">
+          <a href="index.html#top">Accueil</a
+          ><a>La Brasserie</a
+          ><a href="nos-bieres.html#top">Nos bières</a
+          ><a
+            >Évènements</a
+          ><a>Contact</a>
+        </nav>
+        <nav class="footer-nav legal-nav" aria-label="Informations légales">
+          <a
+            >Mentions légales</a
+          ><a
+            >Confidentialité</a
+          ><a
+            >Accessibilité</a
+          ><a
+            >Politique des cookies</a
+          ><a
+            >CGV</a
+          >
+        </nav>
+      </div>
+      <p class="copyright">
+        Copyright © 2026 Brasserie Danann | Site conçu avec <span>♥</span> par
+        l’équipe <span>BreizhArt Digital</span>
+      </p>
+    </footer>
+  </body>
+</html>
