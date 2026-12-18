@@ -57,7 +57,7 @@
       <section class="beers-hero" aria-labelledby="beers-title">
         <div class="container">
           <div class="beers-hero-copy">
-            <h1 id="beers-title" class="beers-hero-title">NOS BIÈRES</h1>
+            <h1 id="beers-title" class="beers-hero-title">NOTRE GAMME</h1>
             <p>
               Découvrez une collection de <strong>bières artisanales</strong> brassées avec
               passion à <strong>Fougères</strong>. À travers des <strong>recettes originales</strong> et des
@@ -155,25 +155,49 @@
                 cacao amer. Une bière puissante et mystérieuse, pour ceux qui
                 n’ont pas peur de l’obscurité.
               </p>
-              <img
-                src="assets/images/profil-morrigan.png"
-                alt="Profil aromatique de Morrigan : amertume, intensité, torréfaction et alcool"
-                class="beer-profile"
-                loading="lazy"
-                decoding="async"
-              />
+              <!-- Jauges : modifier --level (0 à 100 %) et le texte de chaque ligne -->
+              <ul class="beer-gauges" aria-label="Profil aromatique de Morrigan">
+                <li class="gauge" style="--level: 50%">
+                  <img class="gauge-icon" src="assets/images/jauges/morrigan-amertume.png" alt="" width="56" height="56" />
+                  <span class="gauge-label">Amertume</span>
+                  <span class="gauge-value">Modérée</span>
+                  <span class="gauge-bar" aria-hidden="true"></span>
+                </li>
+                <li class="gauge" style="--level: 80%">
+                  <img class="gauge-icon" src="assets/images/jauges/morrigan-intensite.png" alt="" width="56" height="56" />
+                  <span class="gauge-label">Intensité</span>
+                  <span class="gauge-value">Profonde</span>
+                  <span class="gauge-bar" aria-hidden="true"></span>
+                </li>
+                <li class="gauge" style="--level: 90%">
+                  <img class="gauge-icon" src="assets/images/jauges/morrigan-torrefaction.png" alt="" width="56" height="56" />
+                  <span class="gauge-label">Torréfaction</span>
+                  <span class="gauge-value">Marquée</span>
+                  <span class="gauge-bar" aria-hidden="true"></span>
+                </li>
+                <li class="gauge" style="--level: 52%">
+                  <img class="gauge-icon" src="assets/images/jauges/morrigan-alcool.png" alt="" width="56" height="56" />
+                  <span class="gauge-label">Alcool</span>
+                  <span class="gauge-value">5,2 %</span>
+                  <span class="gauge-bar" aria-hidden="true"></span>
+                </li>
+              </ul>
               <p class="moderation">
                 *Unités d’alcool. À consommer avec modération. L’abus d’alcool
                 est dangereux pour la santé.
               </p>
             </div>
-            <img
-              src="assets/images/bouteille-morrigan.png"
-              alt="Bouteille de Morrigan sur une forme organique violette"
-              class="beer-bottle"
-              loading="lazy"
-              decoding="async"
-            />
+            <!-- Bouteille + pastille du taux d’alcool (modifiable ici) -->
+            <div class="beer-bottle" style="--abv-x: 88.06%; --abv-y: 79.65%">
+              <img
+                src="assets/images/bouteille-morrigan.png"
+                alt="Bouteille de Morrigan sur une forme organique violette"
+                class="beer-bottle-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <p class="abv-badge"><span>5,2&nbsp;%<sup>*</sup></span> vol.</p>
+            </div>
           </div>
           <div class="beer-specs">
             <div>
@@ -233,36 +257,49 @@
                 Chaleureuse et généreuse, à l’image de celle dont le feu
                 illumine la nuit la plus longue.
               </p>
-              <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-                <filter id="brigid-labels" color-interpolation-filters="sRGB">
-                  <feColorMatrix type="matrix" values="0 0 0 0 0
-                    0 0 0 0 0
-                    0 0 0 0 0
-                    0 -5 0 0 1.6" result="dark"/>
-                  <feFlood flood-color="#fbf6f0"/>
-                  <feComposite in2="dark" operator="in"/>
-                  <feComposite in2="SourceGraphic" operator="atop"/>
-                </filter>
-              </svg>
-              <img
-                src="assets/images/profil-brigid.png"
-                alt="Profil aromatique de Brigid : amertume, intensité, torréfaction et alcool"
-                class="beer-profile"
-                loading="lazy"
-                decoding="async"
-              />
+              <!-- Jauges : modifier --level (0 à 100 %) et le texte de chaque ligne -->
+              <ul class="beer-gauges" aria-label="Profil aromatique de Brigid">
+                <li class="gauge" style="--level: 30%">
+                  <img class="gauge-icon" src="assets/images/jauges/brigid-amertume.png" alt="" width="56" height="56" />
+                  <span class="gauge-label">Amertume</span>
+                  <span class="gauge-value">Douce</span>
+                  <span class="gauge-bar" aria-hidden="true"></span>
+                </li>
+                <li class="gauge" style="--level: 55%">
+                  <img class="gauge-icon" src="assets/images/jauges/brigid-intensite.png" alt="" width="56" height="56" />
+                  <span class="gauge-label">Intensité</span>
+                  <span class="gauge-value">Ronde</span>
+                  <span class="gauge-bar" aria-hidden="true"></span>
+                </li>
+                <li class="gauge" style="--level: 15%">
+                  <img class="gauge-icon" src="assets/images/jauges/brigid-torrefaction.png" alt="" width="56" height="56" />
+                  <span class="gauge-label">Torréfaction</span>
+                  <span class="gauge-value">Légère</span>
+                  <span class="gauge-bar" aria-hidden="true"></span>
+                </li>
+                <li class="gauge" style="--level: 70%">
+                  <img class="gauge-icon" src="assets/images/jauges/brigid-alcool.png" alt="" width="56" height="56" />
+                  <span class="gauge-label">Alcool</span>
+                  <span class="gauge-value">7 %</span>
+                  <span class="gauge-bar" aria-hidden="true"></span>
+                </li>
+              </ul>
               <p class="moderation">
                 *Unités d’alcool. À consommer avec modération. L’abus d’alcool
                 est dangereux pour la santé.
               </p>
             </div>
-            <img
-              src="assets/images/bouteille-brigid.png"
-              alt="Bouteille de Brigid sur une forme organique jaune"
-              class="beer-bottle"
-              loading="lazy"
-              decoding="async"
-            />
+            <!-- Bouteille + pastille du taux d’alcool (modifiable ici) -->
+            <div class="beer-bottle" style="--abv-x: 87.68%; --abv-y: 80.79%">
+              <img
+                src="assets/images/bouteille-brigid.png"
+                alt="Bouteille de Brigid sur une forme organique jaune"
+                class="beer-bottle-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <p class="abv-badge"><span>7&nbsp;%<sup>*</sup></span> vol.</p>
+            </div>
           </div>
           <div class="beer-specs">
             <div>
@@ -318,25 +355,49 @@
                 intense et franche, à l’image du dieu qui ne connaît pas la
                 défaite.
               </p>
-              <img
-                src="assets/images/profil-lugh.png"
-                alt="Profil aromatique de Lugh : amertume, intensité, torréfaction et alcool"
-                class="beer-profile"
-                loading="lazy"
-                decoding="async"
-              />
+              <!-- Jauges : modifier --level (0 à 100 %) et le texte de chaque ligne -->
+              <ul class="beer-gauges" aria-label="Profil aromatique de Lugh">
+                <li class="gauge" style="--level: 75%">
+                  <img class="gauge-icon" src="assets/images/jauges/lugh-amertume.png" alt="" width="56" height="56" />
+                  <span class="gauge-label">Amertume</span>
+                  <span class="gauge-value">Marquée</span>
+                  <span class="gauge-bar" aria-hidden="true"></span>
+                </li>
+                <li class="gauge" style="--level: 70%">
+                  <img class="gauge-icon" src="assets/images/jauges/lugh-intensite.png" alt="" width="56" height="56" />
+                  <span class="gauge-label">Intensité</span>
+                  <span class="gauge-value">Vive</span>
+                  <span class="gauge-bar" aria-hidden="true"></span>
+                </li>
+                <li class="gauge" style="--level: 20%">
+                  <img class="gauge-icon" src="assets/images/jauges/lugh-torrefaction.png" alt="" width="56" height="56" />
+                  <span class="gauge-label">Torréfaction</span>
+                  <span class="gauge-value">Légère</span>
+                  <span class="gauge-bar" aria-hidden="true"></span>
+                </li>
+                <li class="gauge" style="--level: 66%">
+                  <img class="gauge-icon" src="assets/images/jauges/lugh-alcool.png" alt="" width="56" height="56" />
+                  <span class="gauge-label">Alcool</span>
+                  <span class="gauge-value">6,6 %</span>
+                  <span class="gauge-bar" aria-hidden="true"></span>
+                </li>
+              </ul>
               <p class="moderation">
                 *Unités d’alcool. À consommer avec modération. L’abus d’alcool
                 est dangereux pour la santé.
               </p>
             </div>
-            <img
-              src="assets/images/bouteille-lugh.png"
-              alt="Bouteille de Lugh sur une forme organique verte"
-              class="beer-bottle"
-              loading="lazy"
-              decoding="async"
-            />
+            <!-- Bouteille + pastille du taux d’alcool (modifiable ici) -->
+            <div class="beer-bottle" style="--abv-x: 87.64%; --abv-y: 81.04%">
+              <img
+                src="assets/images/bouteille-lugh.png"
+                alt="Bouteille de Lugh sur une forme organique verte"
+                class="beer-bottle-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <p class="abv-badge"><span>6,6&nbsp;%<sup>*</sup></span> vol.</p>
+            </div>
           </div>
           <div class="beer-specs">
             <div>
@@ -379,7 +440,7 @@
         <div class="container professionals-grid">
           <div class="professionals-copy">
           <h2 id="pros-title">
-            Une gamme aussi pensée <span>pour les professionnels</span>
+            Une gamme pensée aussi <span>pour les professionnels</span>
           </h2>
           <p>
             Bars, caves, restaurants ou évènements : Danann propose une gamme
@@ -453,7 +514,7 @@
             </div>
             <div class="footer-line">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-3 1C10 20 4 14 3 6Q2 3 4 3Z"/></svg>
-              <strong>02 66 XX XX XX</strong>
+              <strong><a href="tel:+33261913530">02 61 91 35 30</a></strong>
             </div>
             <div class="footer-line">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
