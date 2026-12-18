@@ -1929,3 +1929,16 @@ iframe[inert] {
 /* Numéro de téléphone cliquable (ouvre le composeur sur mobile) */
 a[href^="tel:"] { color: inherit; text-decoration: none; }
 a[href^="tel:"]:hover { text-decoration: underline; }
+
+/* En-tête masqué quand on descend, réaffiché quand on remonte (voir script.js).
+   Avec « réduire les animations », il change d'état sans glisser. */
+.site-header {
+  transition: box-shadow 0.25s, transform 0.3s ease;
+}
+.site-header.is-hidden {
+  transform: translateY(-100%);
+  box-shadow: none;
+}
+html.header-hidden {
+  scroll-padding-top: 0;
+}
