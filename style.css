@@ -269,7 +269,7 @@ strong {
   text-decoration: none;
   transition: color 0.2s;
 }
-.main-nav a[href="nos-bieres.html#top"],
+/* vert uniquement au survol et pour la page en cours */
 .main-nav a[href]:hover,
 .main-nav a[aria-current="page"] {
   color: var(--green);
@@ -484,6 +484,10 @@ strong {
   color: var(--gold-light);
   border-color: var(--gold-light);
   font-weight: 600;
+}
+.home-hero .button_secondary.button-section[href]:hover {
+  background: #e6963726;
+  transform: translateY(-2px);
 }
 .legend {
   padding: 170px 0 150px;
@@ -708,7 +712,7 @@ strong {
   }
 }
 .producer-list {
-  margin: 44px auto 36px;
+  margin: 44px auto 0;
   max-width: 800px;
   display: grid;
   /* gap: 28px; */
@@ -1256,6 +1260,10 @@ strong {
   border-color: var(--sapin);
   margin-top: 40px;
 }
+.professionals .button[href]:hover {
+  background: #1f4d3d;
+  border-color: #1f4d3d;
+}
 .professionals p {
   font-size: 16px;
   line-height: 1.4;
@@ -1657,7 +1665,7 @@ strong {
 
   .producer-list {
     /* mobile : un peu plus d’air autour de la liste et du bouton */
-    margin: 52px 0 48px;
+    margin: 52px 0 0;
     gap: 40px;
   }
   .producer,
@@ -1879,13 +1887,17 @@ strong {
 /* Page « Nos bières » : textes et boutons en Lora, titres en Idiqlat.
    Le mot « DANANN » de l’en-tête garde sa police (logotype). */
 .page-bieres,
-.page-bieres button {
+.page-bieres button,
+.page-contact,
+.page-contact :is(button, input, select, textarea) {
   font-family: Lora, Georgia, serif;
 }
-.page-bieres .site-header {
+.page-bieres .site-header,
+.page-contact .site-header {
   background: var(--cream);
 }
-.page-bieres :is(h1, h2, h3) {
+.page-bieres :is(h1, h2, h3),
+.page-contact :is(h1, h2, h3) {
   font-family: Idiqlat, Georgia, serif;
   font-weight: 400;
 }
@@ -1941,4 +1953,316 @@ a[href^="tel:"]:hover { text-decoration: underline; }
 }
 html.header-hidden {
   scroll-padding-top: 0;
+}
+
+/* ===== Page Contact ===== */
+.page-contact {
+  background: var(--cream);
+}
+/* Introduction : même présentation que « Notre concept » de l’accueil
+   (titre à gauche, paragraphe en face à droite, fond vert sapin). */
+:is(.contact-intro, .contact-hero, .contact-visit) {
+  --container: 1120px;
+}
+.contact-intro {
+  background: var(--sapin);
+  color: var(--cream);
+  font-size: 17px;
+  line-height: 1.4;
+  padding-block: 100px;
+}
+.contact-intro-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 560px);
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 80px;
+}
+.contact-intro-title {
+  margin-bottom: 0;
+}
+/* « Parlons bière, » en doré clair, « parlons bien. » en crème */
+.contact-intro-title span:first-child {
+  color: var(--gold-light);
+}
+.contact-intro strong {
+  color: var(--gold-light);
+}
+/* Formulaire : section à part, sur fond crème.
+   Le formulaire garde l’alignement du contenu ; la photo va jusqu’aux bords
+   de l’écran à droite, en haut et en bas de la section. */
+.contact-hero {
+  --green: #355f29;
+  --form-accent: var(--green);
+  /* marge latérale = celle du contenu centré */
+  --side: max(var(--gutter), calc((100% - var(--container)) / 2));
+  background: var(--cream);
+  color: var(--ink);
+}
+.contact-hero-grid {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr) 88px calc(400px + var(--side));
+}
+.contact-hero-copy {
+  grid-column: 2;
+  padding-block: 72px 96px;
+}
+.contact-hero-copy > * {
+  max-width: 640px;
+}
+.contact-form-title {
+  color: var(--green);
+  font-size: 26px;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.contact-hero-copy .contact-form-intro {
+  margin-top: 0;
+}
+/* photo bord à bord, resserrée sur les bouteilles */
+.contact-hero-media {
+  grid-column: 4;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.contact-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* zoom sur les trois bouteilles */
+  transform: scale(1.2);
+  transform-origin: 54% 48%;
+}
+.contact-form-intro {
+  font-size: 14px;
+  color: #5d6a60;
+  margin: 24px 0 20px;
+}
+.contact-form {
+  display: grid;
+  gap: 18px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.form-field {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+}
+.form-field label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.form-field label span[aria-hidden="true"],
+.contact-form-intro span[aria-hidden="true"] {
+  color: #a3332b;
+}
+.form-optional {
+  font-weight: 400;
+  color: #5d6a60;
+}
+.form-field :is(input, select, textarea) {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 11px 14px;
+  font-size: 16px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #c8bca9;
+  border-radius: 3px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-field textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.4;
+}
+.form-field select {
+  appearance: none;
+  padding-right: 42px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314382c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center / 18px no-repeat;
+}
+.form-field :is(input, select, textarea):hover {
+  border-color: #9a8d77;
+}
+.form-field :is(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--form-accent);
+  box-shadow: 0 0 0 3px #355f2933;
+}
+.form-field [aria-invalid="true"] {
+  border-color: #a3332b;
+}
+.form-error {
+  font-size: 14px;
+  color: #a3332b;
+}
+.form-error:empty {
+  display: none;
+}
+.form-consent {
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: start;
+}
+.form-consent input {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  margin: 2px 0 0;
+  accent-color: var(--form-accent);
+}
+.form-consent label {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.form-consent .form-error {
+  grid-column: 2;
+}
+/* même bouton que « Devenir partenaire » (page Nos bières) */
+.contact-submit {
+  justify-self: start;
+  margin-top: 6px;
+  cursor: pointer;
+  background: var(--sapin);
+  border-color: var(--sapin);
+  color: var(--cream);
+}
+.contact-submit:hover {
+  background: #1f4d3d;
+  border-color: #1f4d3d;
+  transform: translateY(-2px);
+}
+.contact-submit:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+.form-status {
+  font-weight: 600;
+  color: var(--green);
+}
+.form-status:empty {
+  display: none;
+}
+/* mention projet fictif sous le bouton */
+.form-demo-note {
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 500;
+  color: #4b5a4e;
+}
+/* Nous rendre visite : information secondaire, plus discrète */
+.contact-visit {
+  --green: #355f29;
+  /* crème un peu plus soutenu pour la distinguer du formulaire */
+  background: #f2eadf;
+  padding: 72px 0 80px;
+}
+.contact-visit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px;
+  align-items: center;
+}
+.contact-visit h2 {
+  color: var(--green);
+  font-size: 28px;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.contact-visit-info > p {
+  font-size: 16px;
+}
+.contact-visit-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  font-size: 16px;
+}
+.contact-visit-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.contact-visit-list svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  fill: none;
+  stroke: #427231;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contact-visit-list strong {
+  color: var(--green);
+}
+.contact-visit-list a {
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-visit-list a:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+@media (max-width: 1100px) {
+  .contact-intro-grid {
+    column-gap: 48px;
+  }
+  .contact-hero-grid {
+    grid-template-columns: var(--side) minmax(0, 1fr) 48px calc(320px + var(--side));
+  }
+}
+@media (max-width: 900px) {
+  .contact-intro {
+    font-size: 16px;
+    padding-block: 56px;
+  }
+  .contact-intro-grid {
+    display: block;
+  }
+  .contact-intro-title {
+    margin-bottom: 28px;
+  }
+  .contact-hero-grid {
+    grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter);
+  }
+  .contact-hero-copy {
+    padding-block: 48px 64px;
+  }
+  .contact-hero-media {
+    grid-column: 1 / -1;
+  }
+  .contact-hero-image {
+    position: static;
+    height: min(100vw, 460px);
+    transform: scale(1.25);
+  }
+  .contact-visit {
+    padding: 64px 0 72px;
+  }
+  .contact-visit-grid {
+    grid-template-columns: 100%;
+    gap: 36px;
+  }
+}
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 100%;
+  }
+  .contact-submit {
+    justify-self: stretch;
+  }
 }
