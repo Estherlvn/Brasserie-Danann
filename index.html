@@ -11,6 +11,13 @@
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
+      href="assets/fonts/lora.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
       href="assets/fonts/averia-regular.ttf"
       as="font"
       type="font/ttf"
@@ -38,7 +45,7 @@
         aria-expanded="false"
         aria-controls="navigation"
       >
-        <span class="menu-bars" aria-hidden="true"></span>Menu
+        <span class="menu-bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
       </button>
       <nav class="main-nav" id="navigation" aria-label="Navigation principale">
         <div class="nav-left">
@@ -58,24 +65,24 @@
       <section class="home-hero" aria-labelledby="hero-title">
         <div class="hero-content">
           <h1 id="hero-title">
-            L'esprit celte,<em>le goût du partage.</em>
+            L’esprit celte,<em>le goût du partage.</em>
           </h1>
           <div class="hero-actions">
-            <a class="button_secondary">Visiter la Brasserie</a
-            ><a class="button button-light" href="nos-bieres.html"
+            <a class="button_secondary button-section">Visiter la Brasserie</a
+            ><a class="button button-section" href="nos-bieres.html"
               >Découvrir nos bières</a
             >
           </div>
         </div>
       </section>
-      <section
-        class="concept section-cream"
-        id="concept"
-        aria-labelledby="concept-title"
-      >
-        <div class="container split">
+      <!-- NOTRE CONCEPT (fond vert sapin) puis NOS BIÈRES (fond crème),
+           reliées par une vague. -->
+      <section class="concept" id="concept" aria-labelledby="concept-title">
+        <div class="container concept-grid">
           <div class="section-copy">
-            <h2 id="concept-title" class="ruled-title">NOTRE CONCEPT</h2>
+            <h2 id="concept-title" class="display-title">
+              <span>Notre</span> <span>concept</span>
+            </h2>
             <p>
               Danann est née de l’envie de créer un lieu vivant autour de la
               bière artisanale. Ici, tout est <strong>brassé sur place</strong>,
@@ -84,31 +91,15 @@
               <strong>lieu de rencontre inclusif</strong> où se mêlent
               savoir-faire, partage et convivialité.
             </p>
-            <a
-              class="button"
-              >Voir nos évènements</a
-            >
           </div>
-          <img
-            src="assets/images/concept.png"
-            alt="Deux scènes conviviales : des amis attablés et des musiciens à la brasserie"
-            class="concept-image"
-            loading="lazy"
-            decoding="async"
-          />
         </div>
       </section>
       <section class="home-beers" aria-labelledby="home-beers-title">
-        <div class="container split">
-          <img
-            src="assets/images/gamme.png"
-            alt="Les trois bières Danann : Brigid, Morrigan et Lugh"
-            class="range-image"
-            loading="lazy"
-            decoding="async"
-          />
+        <div class="container beers-grid">
           <div class="section-copy">
-            <h2 id="home-beers-title" class="ruled-title">NOS BIÈRES</h2>
+            <h2 id="home-beers-title" class="display-title">
+              <span>Nos</span> <span>bières</span>
+            </h2>
             <p>
               Chaque bière Danann affirme un caractère et un univers inspirés
               des légendes celtiques. Brassées sur place à
@@ -118,8 +109,19 @@
               artisanale <strong>authentique</strong>, locale et pleine de
               personnalité.
             </p>
-            <a class="button" href="nos-bieres.html">Découvrir notre gamme</a>
           </div>
+          <img
+            src="assets/images/gamme-sapin.png"
+            alt="Les trois bières Danann : Brigid, Morrigan et Lugh"
+            class="range-image"
+            width="454"
+            height="653"
+            loading="lazy"
+            decoding="async"
+          />
+          <a class="button button-section" href="nos-bieres.html"
+            >Découvrir notre gamme</a
+          >
         </div>
       </section>
       <section
@@ -128,7 +130,9 @@
         aria-labelledby="producers-title"
       >
         <div class="container producers-inner">
-          <h2 id="producers-title" class="ruled-title">NOS AMIS PRODUCTEURS</h2>
+          <h2 id="producers-title" class="display-title producers-title">
+            Nos amis producteurs
+          </h2>
           <p>
             Chez Danann, chaque bière raconte aussi l’histoire d’un territoire
             et de celles et ceux qui le cultivent. Nous privilégions des

@@ -43,3 +43,11 @@ document.querySelectorAll("[data-video]").forEach((poster) => {
     player.focus();
   });
 });
+
+// En-tête fixe : ombre légère dès que la page défile.
+const siteHeader = document.querySelector(".site-header");
+function updateHeaderShadow() {
+  siteHeader?.classList.toggle("is-scrolled", window.scrollY > 8);
+}
+window.addEventListener("scroll", updateHeaderShadow, { passive: true });
+updateHeaderShadow();

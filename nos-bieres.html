@@ -38,7 +38,7 @@
         aria-expanded="false"
         aria-controls="navigation"
       >
-        <span class="menu-bars" aria-hidden="true"></span>Menu
+        <span class="menu-bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
       </button>
       <nav class="main-nav" id="navigation" aria-label="Navigation principale">
         <div class="nav-left">
@@ -57,7 +57,7 @@
       <section class="beers-hero" aria-labelledby="beers-title">
         <div class="container">
           <div class="beers-hero-copy">
-            <h1 id="beers-title" class="ruled-title">NOS BIÈRES</h1>
+            <h1 id="beers-title" class="beers-hero-title">NOS BIÈRES</h1>
             <p>
               Découvrez une collection de <strong>bières artisanales</strong> brassées avec
               passion à <strong>Fougères</strong>. À travers des <strong>recettes originales</strong> et des
@@ -238,7 +238,7 @@
                   <feColorMatrix type="matrix" values="0 0 0 0 0
                     0 0 0 0 0
                     0 0 0 0 0
-                    -4 0 0 0 2.4" result="dark"/>
+                    0 -5 0 0 1.6" result="dark"/>
                   <feFlood flood-color="#fbf6f0"/>
                   <feComposite in2="dark" operator="in"/>
                   <feComposite in2="SourceGraphic" operator="atop"/>
@@ -376,7 +376,8 @@
         </div>
       </section>
       <section class="professionals" aria-labelledby="pros-title">
-        <div class="container">
+        <div class="container professionals-grid">
+          <div class="professionals-copy">
           <h2 id="pros-title">
             Une gamme aussi pensée <span>pour les professionnels</span>
           </h2>
@@ -390,6 +391,16 @@
             class="button"
             >Devenir partenaire</a
           >
+          </div>
+          <img
+            class="professionals-image"
+            src="assets/images/sous-bocks.jpg"
+            alt="Trois sous-bocks Danann vert, jaune et violet posés sur une table en bois"
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </section>
     </main>
